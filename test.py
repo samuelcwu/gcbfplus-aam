@@ -46,6 +46,7 @@ def test(args):
         area_size=args.area_size,
         max_step=args.max_step,
         max_travel=args.max_travel,
+        dt=args.dt if args.dt is not None or args.u_ref else getattr(config, "dt", None),
     )
 
     if not args.u_ref:
@@ -240,7 +241,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("-n", "--num-agents", type=int, default=None)
     parser.add_argument("--obs", type=int, default=0)
-    parser.add_argument("--area-size", type=float, required=True)
+    parser.add_argument("--area-size", type=float, default=None, help="required except for the AAM envs (sized by their map)")
+    parser.add_argument("--dt", type=float, default=None, help="time step, s (default: the trained model's, else the env's)")
     parser.add_argument("--max-step", type=int, default=None)
     parser.add_argument("--path", type=str, default=None)
     parser.add_argument("--n-rays", type=int, default=32)

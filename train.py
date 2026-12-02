@@ -30,14 +30,16 @@ def train(args):
         num_agents=args.num_agents,
         num_obs=args.obs,
         n_rays=args.n_rays,
-        area_size=args.area_size
+        area_size=args.area_size,
+        dt=args.dt,
     )
     env_test = make_env(
         env_id=args.env,
         num_agents=args.num_agents,
         num_obs=args.obs,
         n_rays=args.n_rays,
-        area_size=args.area_size
+        area_size=args.area_size,
+        dt=args.dt,
     )
 
     # create low level controller
@@ -125,7 +127,8 @@ def main():
     parser.add_argument("--debug", action="store_true", default=False)
     parser.add_argument("--obs", type=int, default=None)
     parser.add_argument("--n-rays", type=int, default=32)
-    parser.add_argument("--area-size", type=float, required=True)
+    parser.add_argument("--area-size", type=float, default=None, help="required except for the AAM envs (sized by their map)")
+    parser.add_argument("--dt", type=float, default=None, help="time step, s (default: the env's own)")
 
     # gcbf / gcbf+ arguments
     parser.add_argument("--gnn-layers", type=int, default=1)
